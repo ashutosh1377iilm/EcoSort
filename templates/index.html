@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♻️ EcoSort — AI Waste Scanner</title>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SCROLL EXPAND HERO                                         -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="heroSection">
+
+  <!-- Background image (fades as you scroll) -->
+  <div class="sxm-bg" id="sxmBg">
+    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920&q=80" alt="bg">
+    <div class="sxm-bg-overlay"></div>
+  </div>
+
+  <!-- Sticky viewport that drives the animation -->
+  <div class="sxm-sticky-wrap">
+    <div class="sxm-sticky" id="sxmSticky">
+
+      <!-- Text split — left word slides left, right word slides right -->
+      <div class="sxm-text-wrap" id="sxmTextWrap">
+        <h2 class="sxm-word sxm-word-left"  id="sxmWordLeft">Eco</h2>
+        <h2 class="sxm-word sxm-word-right" id="sxmWordRight">Sort</h2>
+      </div>
+
+      <!-- The expanding media card -->
+      <div class="sxm-card-wrap" id="sxmCardWrap">
+        <div class="sxm-card" id="sxmCard">
+          <img
+            src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=1280&q=80"
+            alt="EcoSort waste sorting"
+            class="sxm-media"
+          >
+          <div class="sxm-card-overlay" id="sxmOverlay"></div>
+        </div>
+      </div>
+
+      <!-- Date / scroll hint labels -->
+      <div class="sxm-labels" id="sxmLabels">
+        <span class="sxm-label-left"  id="sxmLabelLeft">AI-Powered</span>
+        <span class="sxm-label-right" id="sxmLabelRight">Scroll to expand ↓</span>
+      </div>
+
+    </div><!-- /sxm-sticky -->
+  </div><!-- /sxm-sticky-wrap -->
+
+  <!-- Content revealed after full expansion -->
+  <div class="sxm-content" id="sxmContent">
+    <div class="sxm-content-inner">
+      <h2 class="sxm-content-title">Sort smarter.<br><span>Save the planet.</span></h2>
+      <p class="sxm-content-desc">
+        Point your camera at any waste item. Our Gemini AI identifies it in seconds —
+        tells you which bin to use, how long it takes to decompose, and rewards you with points.
+      </p>
+      <div class="sxm-content-stats">
+        <div class="sxm-stat"><span class="sxm-stat-num">9</span><span class="sxm-stat-lbl">Waste Types</span></div>
+        <div class="sxm-stat-div"></div>
+        <div class="sxm-stat"><span class="sxm-stat-num">14</span><span class="sxm-stat-lbl">Badges</span></div>
+        <div class="sxm-stat-div"></div>
+        <div class="sxm-stat"><span class="sxm-stat-num">98%</span><span class="sxm-stat-lbl">AI Accuracy</span></div>
+      </div>
+      <button class="sxm-cta" id="heroCta">♻️ Get Started Free</button>
+    </div>
+  </div>
+
+</div><!-- /heroSection -->
+
+<!-- ── LOGIN MODAL ── -->
+<div id="loginScreen" style="display:none">
+  <div class="login-card">
+    <div class="login-logo">♻️</div>
+    <div class="login-title">Eco<em> </em>Sort</div>
+    <div class="login-sub">Global Points · Leaderboard · Badges</div>
+    <div class="login-error" id="loginError"></div>
+    <input class="login-input" id="loginInput" type="text" placeholder="Enter your username" maxlength="20" autocomplete="off">
+    <input class="login-input" id="passwordInput" type="password" placeholder="Enter your password (min 4 chars)" autocomplete="off" style="margin-top:10px">
+    <button class="btn login-btn" id="loginBtn">🚀 Join / Login</button>
+    <div class="login-note">New username = new account · Password required</div>
+  </div>
+</div>
+
+<!-- ── BADGE TOAST ── -->
+<div class="badge-toast" id="badgeToast"></div>
+
+<!-- ── MAIN APP (hidden until logged in) ── -->
+<div class="app" id="mainApp" style="display:none">
+  <nav>
+    <div class="nav-brand">Eco<em> </em>Sort</div>
+    <div class="nav-right">
+      <div class="nav-tabs">
+        <button class="tab-btn active" data-tab="scanner">📷 Scanner</button>
+        <button class="tab-btn" data-tab="leaderboard">🏆 Leaderboard</button>
+        <button class="tab-btn" data-tab="profile">👤 Profile</button>
+      </div>
+      <div class="user-pill" id="userPill" onclick="switchTab('profile')">
+        <div class="user-avatar" id="navAvatar">?</div>
+        <div>
+          <div class="user-name" id="navName">—</div>
+          <div class="user-pts" id="navPts">0 pts</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SCANNER TAB -->
+  <div class="page active" id="tab-scanner">
+    <div class="grid">
+      <div class="panel col-full" id="uploadPanel">
+        <div class="panel-hd"><span class="led"></span> Image Input — Upload waste to earn points</div>
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="fileInput" accept="image/*">
+          <span class="icon">📷</span>
+          <div class="upload-title">Scan Waste · Earn Points</div>
+          <div class="upload-sub">Drop image here or click · JPG · PNG · WEBP</div>
+          <button class="btn" onclick="event.stopPropagation();document.getElementById('fileInput').click()">📁 Choose File</button>
+        </div>
+        <div class="camera-section">
+          <div class="camera-divider"><span>OR USE CAMERA</span></div>
+          <div id="camStatus" class="cam-status live" style="display:none">LIVE</div>
+          <video id="cameraPreview" autoplay playsinline></video>
+          <canvas id="cameraCaptureCanvas"></canvas>
+          <div class="camera-btns">
+            <button class="btn btn-cam btn-sm" id="openCamBtn">📸 Open Camera</button>
+            <button class="btn btn-snap btn-sm hidden" id="snapBtn">⚡ Capture Photo</button>
+            <button class="btn btn-stop btn-sm hidden" id="closeCamBtn">✕ Close</button>
+          </div>
+          <div class="camera-section-lbl" style="margin-top:12px;margin-bottom:0">Point camera at waste item and capture</div>
+        </div>
+      </div>
+      <div class="panel col-full hidden" id="previewPanel">
+        <div class="panel-hd"><span class="led led-a"></span> Ready to Analyze</div>
+        <div class="preview-inner">
+          <img id="previewImg" src="" alt="">
+          <div>
+            <div class="preview-fname" id="previewName">—</div>
+            <div class="preview-meta" id="previewMeta">—</div>
+            <button class="btn" id="classifyBtn">🔍 Analyze & Earn Points</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel col-full hidden" id="spinnerPanel">
+        <div style="padding:44px;text-align:center">
+          <div class="eco-loader">
+            <div class="eco-loader-ring"></div><div class="eco-loader-ring"></div>
+            <div class="eco-loader-ring"></div><div class="eco-loader-dot">♻️</div>
+          </div>
+          <div class="scan-bar-wrap"><div class="scan-bar"></div></div>
+          <div class="spin-lbl">Gemini AI Analyzing</div>
+          <div class="spin-sub">Classifying waste · Calculating points...</div>
+          <div class="spin-dots"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="err-box col-full hidden" id="errBox">❌ <span id="errText"></span></div>
+      <div class="panel col-full hidden" id="heroPanel">
+        <div class="panel-hd"><span class="led"></span> Classification Result</div>
+        <div class="hero-inner">
+          <span id="heroEmoji" class="hero-emoji">♻️</span>
+          <div>
+            <div class="hero-cat">Detected Object</div>
+            <div class="hero-name" id="heroName">—</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px">
+              <span class="bio-badge bio-yes hidden" id="bioBadgeYes">🌿 Biodegradable</span>
+              <span class="bio-badge bio-no hidden"  id="bioBadgeNo">🚫 Non-Biodegradable</span>
+              <span class="pts-pop hidden" id="ptsPopup">+0 pts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel hidden" id="decompPanel">
+        <div class="panel-hd"><span class="led led-a"></span> Decomposition</div>
+        <div class="info-body">
+          <div class="info-lbl">⏳ Time to Decompose</div>
+          <div class="decomp-big" id="decompTime">—</div>
+          <div style="margin-top:12px">
+            <div class="info-lbl">🌍 Eco Impact</div>
+            <div class="info-val" id="ecoImpact">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel hidden" id="confPanel">
+        <div class="panel-hd"><span class="led"></span> AI Confidence</div>
+        <div class="info-body">
+          <div class="conf-row">
+            <div class="conf-num" id="confNum">0%</div>
+            <div class="conf-tag" id="confTag">—</div>
+          </div>
+          <div class="track"><div class="fill" id="confFill"></div></div>
+        </div>
+      </div>
+      <div class="panel hidden" id="binPanel">
+        <div class="panel-hd"><span class="led led-a"></span> Disposal Guide</div>
+        <div class="info-body">
+          <div class="info-lbl">🗑️ Correct Bin</div>
+          <div id="binChip">—</div>
+          <div style="margin-top:13px">
+            <div class="info-lbl">📋 How to Dispose</div>
+            <div class="info-val" id="disposalText">—</div>
+          </div>
+          <div style="margin-top:13px">
+            <div class="info-lbl">♻️ Recycling Tip</div>
+            <div class="info-val" id="recyclingTip">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel hidden" id="tipsPanel">
+        <div class="panel-hd"><span class="led"></span> Eco Tips</div>
+        <div class="info-body"><ul class="tip-list" id="tipsList"></ul></div>
+      </div>
+      <div class="panel hidden" id="top3Panel">
+        <div class="panel-hd"><span class="led"></span> All Predictions</div>
+        <div class="info-body"><div class="top3-list" id="top3List"></div></div>
+      </div>
+      <div class="panel col-full" id="histPanel">
+        <div class="panel-hd"><span class="led led-a"></span> My Scan History<span style="flex:1"></span></div>
+        <div class="hist-list" id="histList"><div class="empty-msg">No scans yet — upload a waste image!</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD TAB -->
+  <div class="page hidden" id="tab-leaderboard">
+    <div class="panel">
+      <div class="panel-hd">
+        <span class="led"></span> Global Leaderboard
+        <span style="flex:1"></span>
+        <button class="btn btn-sm btn-outline" id="refreshLbBtn">⟳ Refresh</button>
+      </div>
+      <div style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--muted);margin-right:6px;align-self:center;letter-spacing:1px">POINTS PER SCAN:</div>
+        <span style="padding:3px 9px;border-radius:12px;font-size:0.65rem;font-weight:700;background:rgba(255,77,109,0.12);color:var(--red)">☣️ Hazardous 50pts</span>
+        <span style="padding:3px 9px;border-radius:12px;font-size:0.65rem;font-weight:700;background:rgba(168,85,247,0.12);color:var(--purple)">💻 E-Waste 45pts</span>
+        <span style="padding:3px 9px;border-radius:12px;font-size:0.65rem;font-weight:700;background:rgba(16,185,129,0.12);color:#10b981">🍶 Glass 30pts</span>
+        <span style="padding:3px 9px;border-radius:12px;font-size:0.65rem;font-weight:700;background:rgba(156,163,175,0.12);color:#9ca3af">🥫 Metal 25pts</span>
+        <span style="padding:3px 9px;border-radius:12px;font-size:0.65rem;font-weight:700;background:rgba(59,130,246,0.12);color:#3b82f6">🧴 Plastic 20pts</span>
+        <span style="padding:3px 9px;border-radius:12px;font-size:0.65rem;font-weight:700;background:rgba(0,255,136,0.12);color:var(--green)">🌿 Bio ×1.5</span>
+      </div>
+      <div class="lb-table" id="lbTable"><div class="empty-msg">Loading leaderboard...</div></div>
+    </div>
+  </div>
+
+  <!-- PROFILE TAB -->
+  <div class="page hidden" id="tab-profile">
+    <div class="grid">
+      <div class="panel col-full">
+        <div class="panel-hd"><span class="led"></span> My Profile</div>
+        <div class="profile-hero">
+          <div class="profile-avatar" id="profileAvatar">?</div>
+          <div>
+            <div class="profile-name" id="profileName">—</div>
+            <div class="profile-rank" id="profileRank" style="background:rgba(0,255,136,0.1);color:var(--green)">🌱 Newcomer</div>
+          </div>
+          <div style="margin-left:auto">
+            <button class="btn btn-sm btn-outline btn-red" id="logoutBtn">← Logout</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-num" id="statPts" style="color:var(--green)">0</div><div class="stat-lbl">Points</div></div>
+          <div class="stat-card"><div class="stat-num" id="statScans" style="color:var(--cyan)">0</div><div class="stat-lbl">Scans</div></div>
+          <div class="stat-card"><div class="stat-num" id="statStreak" style="color:var(--amber)">0</div><div class="stat-lbl">Day Streak 🔥</div></div>
+          <div class="stat-card"><div class="stat-num" id="statBadges" style="color:var(--gold)">0</div><div class="stat-lbl">Badges</div></div>
+        </div>
+        <div style="padding:0 16px 16px;display:flex;gap:10px;flex-wrap:wrap">
+          <div style="padding:8px 14px;background:var(--bg);border:1px solid var(--border);border-radius:9px;font-size:0.8rem">🌿 Bio scans: <strong id="statBio" style="color:var(--green)">0</strong></div>
+          <div style="padding:8px 14px;background:var(--bg);border:1px solid var(--border);border-radius:9px;font-size:0.8rem">🚫 Non-bio: <strong id="statNonBio" style="color:var(--red)">0</strong></div>
+        </div>
+      </div>
+      <div class="panel col-full">
+        <div class="panel-hd"><span class="led led-a"></span> Badges & Achievements</div>
+        <div class="badges-grid" id="badgesGrid"><div class="empty-msg">Loading...</div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /mainApp -->
+
+<footer id="mainFooter" style="display:none">
+  Powered by <span>Gemini 2.5 Flash</span> · Multi-User Global Leaderboard · Flask + JSON Storage<br>
+  ♻️ AI-Based Waste Scanner — College Project
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
