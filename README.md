@@ -104,8 +104,3 @@ User data is saved locally to `data/users.json` (git-ignored).
 - **Frontend**: Vanilla HTML/CSS/JS
 
 ---
-
-## 📄 License
-
-© 2025 Ashutosh Kumar. All rights reserved.  
-Unauthorized use, copying, or distribution of this project is strictly prohibited.
