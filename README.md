@@ -107,4 +107,5 @@ User data is saved locally to `data/users.json` (git-ignored).
 
 ## 📄 License
 
-MIT License — feel free to use, fork, and build on this project.
+© 2025 Ashutosh Kumar. All rights reserved.  
+Unauthorized use, copying, or distribution of this project is strictly prohibited.
